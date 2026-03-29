@@ -1,0 +1,26 @@
+name: BetterAFK
+version: '${project.version}'
+main: dev.betterafk.BetterAFK
+api-version: '1.21'
+description: Advanced AFK management plugin for Paper servers
+authors:
+  - BetterAFK
+
+commands:
+  afk:
+    description: Toggle your AFK status manually.
+    usage: /afk
+    permission: betterafk.command.afk
+
+permissions:
+  betterafk.kick.bypass:
+    description: Prevents the player from being kicked for being AFK.
+    default: false
+
+  betterafk.vip:
+    description: Grants VIP AFK features (darkness fog effect while AFK).
+    default: false
+
+  betterafk.command.afk:
+    description: Allows the player to use the /afk command.
+    default: true

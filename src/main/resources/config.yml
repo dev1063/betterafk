@@ -1,0 +1,34 @@
+# ─────────────────────────────────────────────
+#   BetterAFK – Configuration
+#   Supports & color codes in all message fields
+# ─────────────────────────────────────────────
+
+# Prefix shown before plugin messages
+prefix: "&8[&6BetterAFK&8] &r"
+
+# Seconds of inactivity before a player is marked as AFK
+# Inactivity = no movement (position change) and no interaction
+afk-time-seconds: 300
+
+# ── Kick Settings ─────────────────────────────
+kick:
+  # Whether AFK players should be kicked automatically
+  enabled: true
+
+  # Seconds a player must be AFK before being kicked
+  # This timer begins from the moment the player first went AFK
+  time: 600
+
+  # Message shown to the player upon being kicked
+  # Supports & color codes
+  message: "&cYou have been kicked for being AFK too long."
+
+# ── Broadcast Messages ────────────────────────
+messages:
+  # Broadcast when a player becomes AFK
+  # {player} = player's name
+  afk: "&e{player} &7is now AFK."
+
+  # Broadcast when a player returns from AFK
+  # {player} = player's name
+  back: "&e{player} &7is no longer AFK."
