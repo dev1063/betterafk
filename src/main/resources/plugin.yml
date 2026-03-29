@@ -1,26 +1,35 @@
-name: BetterAFK
-version: '${project.version}'
-main: dev.betterafk.BetterAFK
+name: BetterClans
+version: ${project.version}
+main: dev.betterclans.BetterClans
 api-version: '1.21'
-description: Advanced AFK management plugin for Paper servers
-authors:
-  - BetterAFK
+description: Advanced clan management plugin for Paper servers
+authors: [BetterClans Team]
+depend: [Vault]
+softdepend: [PlaceholderAPI]
 
 commands:
-  afk:
-    description: Toggle your AFK status manually.
-    usage: /afk
-    permission: betterafk.command.afk
+  clan:
+    description: Main clan command
+    usage: /clan <subcommand>
+    aliases: [clans, c]
+  adminclan:
+    description: Admin clan management commands
+    usage: /adminclan <subcommand>
+    aliases: [aclan]
 
 permissions:
-  betterafk.kick.bypass:
-    description: Prevents the player from being kicked for being AFK.
-    default: false
-
-  betterafk.vip:
-    description: Grants VIP AFK features (darkness fog effect while AFK).
-    default: false
-
-  betterafk.command.afk:
-    description: Allows the player to use the /afk command.
+  betterclans.create:
+    description: Allows creating clans
     default: true
+  betterclans.manage:
+    description: Allows managing your own clan
+    default: true
+  betterclans.vip:
+    description: VIP perks for clans
+    default: false
+  betterclans.kick.bypass:
+    description: Bypass AFK kick
+    default: false
+  betterclans.admin:
+    description: Access all admin commands
+    default: op
