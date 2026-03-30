@@ -210,6 +210,8 @@ public class ClanManager {
         data.set("owner", clan.getOwner().toString());
         data.set("balance", clan.getBalance());
         data.set("created-at", clan.getCreatedAt());
+        data.set("description", clan.getDescription());
+        data.set("tag", clan.getTag());
 
         // Members
         ConfigurationSection membersSection = data.createSection("members");
@@ -322,7 +324,10 @@ public class ClanManager {
                     }
                 }
 
-                Clan clan = new Clan(name, displayName, owner, members, balance, kills, deaths, homes, createdAt);
+                String description = data.getString("description", "");
+                String tag = data.getString("tag", "");
+
+                Clan clan = new Clan(name, displayName, owner, members, balance, kills, deaths, homes, createdAt, description, tag);
                 clans.put(name.toLowerCase(Locale.ROOT), clan);
 
                 for (UUID uuid : clan.getMemberUUIDs()) {

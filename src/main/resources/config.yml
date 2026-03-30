@@ -22,6 +22,10 @@ clan:
   name-regex: "^[a-zA-Z0-9_]+$"
   # Disband confirmation timeout in seconds
   disband-timeout: 30
+  # Invite cooldown in seconds
+  invite-cooldown: 10
+  # Max tag length
+  max-tag-length: 5
 
 # --- Level System ---
 levels:
@@ -93,6 +97,9 @@ gui:
     size: 54
   homes-menu:
     title: "&8&l🏠 &2&lClan Homes &8&l🏠"
+    size: 27
+  settings-menu:
+    title: "&8&l⚙ &b&lClan Settings &8&l⚙"
     size: 27
   confirm-menu:
     title: "&8&l⚠ &c&lConfirm Action &8&l⚠"

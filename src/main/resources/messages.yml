@@ -43,6 +43,7 @@ clan-invite-sent: "&aInvite sent to &e{player}&a."
 clan-invite-received: "&aYou have been invited to join clan &e{clan}&a. Click to accept!"
 clan-invite-accepted: "&a{player} has joined the clan!"
 clan-invite-expired: "&cThe invite has expired."
+clan-invite-cooldown: "&cYou must wait &e{seconds}s &cbefore sending another invite."
 clan-no-invite: "&cYou don't have a pending invite."
 
 # --- Clan Roles ---
@@ -73,6 +74,11 @@ clan-bank-max-withdraw: "&cMaximum withdraw is &e${amount}&c."
 # --- Clan Chat ---
 clan-chat-enabled: "&aClan chat &2enabled&a. Your messages will only be seen by clan members."
 clan-chat-disabled: "&aClan chat &cdisabled&a. You are now in global chat."
+
+# --- Clan Settings ---
+clan-description-updated: "&aClan description updated to: &f{description}"
+clan-tag-updated: "&aClan tag updated to: &f{tag}"
+clan-tag-too-long: "&cTag cannot exceed &e{max} &ccharacters."
 
 # --- Clan Stats ---
 clan-level-up: "&6&l★ &eClan &6{clan} &ehas reached level &6{level}&e!"

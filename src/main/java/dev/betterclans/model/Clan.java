@@ -39,6 +39,8 @@ public class Clan {
     private final Map<UUID, Integer> deaths;
     private final Map<String, ClanHome> homes;
     private final long createdAt;
+    private String description;
+    private String tag;
 
     public Clan(String name, String displayName, UUID owner) {
         this.name = name;
@@ -51,12 +53,15 @@ public class Clan {
         this.homes = new LinkedHashMap<>();
         this.createdAt = System.currentTimeMillis();
 
+        this.description = "";
+        this.tag = "";
+
         this.members.put(owner, ClanRole.OWNER);
     }
 
     public Clan(String name, String displayName, UUID owner, Map<UUID, ClanRole> members,
                 double balance, Map<UUID, Integer> kills, Map<UUID, Integer> deaths,
-                Map<String, ClanHome> homes, long createdAt) {
+                Map<String, ClanHome> homes, long createdAt, String description, String tag) {
         this.name = name;
         this.displayName = displayName;
         this.owner = owner;
@@ -66,6 +71,8 @@ public class Clan {
         this.deaths = new HashMap<>(deaths);
         this.homes = new LinkedHashMap<>(homes);
         this.createdAt = createdAt;
+        this.description = description;
+        this.tag = tag;
     }
 
     // --- Member management ---
@@ -319,6 +326,22 @@ public class Clan {
 
     public long getCreatedAt() {
         return createdAt;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getTag() {
+        return tag;
+    }
+
+    public void setTag(String tag) {
+        this.tag = tag;
     }
 
     @Override

@@ -6,6 +6,7 @@ import dev.betterclans.listener.ChatListener;
 import dev.betterclans.listener.GUIListener;
 import dev.betterclans.listener.PlayerListener;
 import dev.betterclans.manager.BankManager;
+import dev.betterclans.manager.ChatInputManager;
 import dev.betterclans.manager.ClanManager;
 import dev.betterclans.manager.GUIManager;
 import dev.betterclans.manager.TopClanManager;
@@ -22,6 +23,7 @@ public class BetterClans extends JavaPlugin {
     private BankManager bankManager;
     private TopClanManager topClanManager;
     private GUIManager guiManager;
+    private ChatInputManager chatInputManager;
     private MessageUtil messageUtil;
     private ClanCommand clanCommand;
 
@@ -39,6 +41,7 @@ public class BetterClans extends JavaPlugin {
         bankManager = new BankManager(this);
         topClanManager = new TopClanManager(this);
         guiManager = new GUIManager(this);
+        chatInputManager = new ChatInputManager(this);
 
         // Load data
         clanManager.loadClans();
@@ -110,6 +113,10 @@ public class BetterClans extends JavaPlugin {
 
     public MessageUtil getMessageUtil() {
         return messageUtil;
+    }
+
+    public ChatInputManager getChatInputManager() {
+        return chatInputManager;
     }
 
     public ClanCommand getClanCommand() {

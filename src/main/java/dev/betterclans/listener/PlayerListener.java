@@ -49,8 +49,10 @@ public class PlayerListener implements Listener {
         GUIManager guiManager = plugin.getGUIManager();
         guiManager.removePlayer(uuid);
         guiManager.clearPendingConfirmation(uuid);
-        guiManager.setAwaitingClanName(uuid, false);
-        guiManager.setAwaitingBankAmount(uuid, false, false);
+
+        // Clean up ChatInputManager state
+        plugin.getChatInputManager().clearPending(uuid);
+        plugin.getChatInputManager().clearCooldown(uuid);
     }
 
     @EventHandler
@@ -64,14 +66,12 @@ public class PlayerListener implements Listener {
 
         ClanManager clanManager = plugin.getClanManager();
 
-        // Track kills for the killer's clan
         Clan killerClan = clanManager.getPlayerClan(killer);
         if (killerClan != null) {
             killerClan.addKill(killer.getUniqueId());
             clanManager.saveClan(killerClan);
         }
 
-        // Track deaths for the victim's clan
         Clan victimClan = clanManager.getPlayerClan(victim);
         if (victimClan != null) {
             victimClan.addDeath(victim.getUniqueId());
