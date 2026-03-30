@@ -1,34 +1,256 @@
-# ─────────────────────────────────────────────
-#   BetterAFK – Configuration
-#   Supports & color codes in all message fields
-# ─────────────────────────────────────────────
+# ========================================
+#         BetterClans Configuration
+# ========================================
 
-# Prefix shown before plugin messages
-prefix: "&8[&6BetterAFK&8] &r"
+# --- Clan Settings ---
+clan:
+  # Cost to create a clan (requires Vault economy)
+  creation-cost: 5000.0
+  # Min/max characters for clan names
+  name-min-length: 3
+  name-max-length: 16
+  # Max members per clan (0 = unlimited)
+  max-members: 20
+  # VIP max members override
+  vip-max-members: 40
+  # Max clan homes
+  max-homes: 3
+  vip-max-homes: 6
+  # Teleport delay in seconds (0 = instant)
+  home-teleport-delay: 3
+  # Allowed characters regex for clan names
+  name-regex: "^[a-zA-Z0-9_]+$"
+  # Disband confirmation timeout in seconds
+  disband-timeout: 30
+  # Invite cooldown in seconds
+  invite-cooldown: 10
+  # Max tag length
+  max-tag-length: 5
 
-# Seconds of inactivity before a player is marked as AFK
-# Inactivity = no movement (position change) and no interaction
-afk-time-seconds: 300
+# --- Level System ---
+levels:
+  # Level thresholds based on KDR (kills/deaths ratio average of members)
+  # Format: level: min-kdr
+  thresholds:
+    1: 0.0
+    2: 0.5
+    3: 1.0
+    4: 1.5
+    5: 2.0
+    6: 3.0
+    7: 4.0
+    8: 5.0
+    9: 7.5
+    10: 10.0
+  # Bonus level per X amount deposited in clan bank
+  bank-bonus:
+    enabled: true
+    # Every X money deposited grants 1 bonus level
+    amount-per-level: 10000.0
+    # Max bonus levels from bank
+    max-bonus: 5
 
-# ── Kick Settings ─────────────────────────────
-kick:
-  # Whether AFK players should be kicked automatically
+# --- Economy ---
+economy:
+  # Min/max deposit amounts
+  min-deposit: 100.0
+  max-deposit: 1000000.0
+  # Min/max withdraw amounts
+  min-withdraw: 100.0
+  max-withdraw: 1000000.0
+
+# --- Top Clans ---
+top:
+  # How many top clans to track
+  max-entries: 10
+  # Update interval in seconds
+  update-interval: 300
+  # Sort by: "level" or "balance"
+  sort-by: "level"
+
+# --- Chat ---
+chat:
+  # Clan chat format
+  format: "&8[&6Clan&8] &a{player}&7: &f{message}"
+  # Enable clan chat toggle
   enabled: true
 
-  # Seconds a player must be AFK before being kicked
-  # This timer begins from the moment the player first went AFK
-  time: 600
+# --- GUI Settings ---
+gui:
+  main-menu:
+    title: "&8&l☰ &6&lBetterClans &8&l☰"
+    size: 54
+  create-menu:
+    title: "&8&l✦ &e&lCreate Clan &8&l✦"
+    size: 27
+  manage-menu:
+    title: "&8&l⚙ &b&lClan Management &8&l⚙"
+    size: 54
+  bank-menu:
+    title: "&8&l$ &a&lClan Bank &8&l$"
+    size: 27
+  top-menu:
+    title: "&8&l🏆 &d&lTop Clans &8&l🏆"
+    size: 54
+  members-menu:
+    title: "&8&l👥 &c&lClan Members &8&l👥"
+    size: 54
+  homes-menu:
+    title: "&8&l🏠 &2&lClan Homes &8&l🏠"
+    size: 27
+  settings-menu:
+    title: "&8&l⚙ &b&lClan Settings &8&l⚙"
+    size: 27
+  confirm-menu:
+    title: "&8&l⚠ &c&lConfirm Action &8&l⚠"
+    size: 27
 
-  # Message shown to the player upon being kicked
-  # Supports & color codes
-  message: "&cYou have been kicked for being AFK too long."
+  # Filler item for empty slots
+  filler:
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
 
-# ── Broadcast Messages ────────────────────────
-messages:
-  # Broadcast when a player becomes AFK
-  # {player} = player's name
-  afk: "&e{player} &7is now AFK."
+  # Items configuration
+  items:
+    create-clan:
+      material: EMERALD
+      name: "&a&lCreate Clan"
+      lore:
+        - "&7Click to create a new clan"
+        - "&7Cost: &e${cost}"
+      slot: 11
+    manage-clan:
+      material: COMPASS
+      name: "&b&lManage Clan"
+      lore:
+        - "&7Click to manage your clan"
+      slot: 13
+    clan-bank:
+      material: GOLD_INGOT
+      name: "&6&lClan Bank"
+      lore:
+        - "&7Click to access clan bank"
+        - "&7Balance: &e${balance}"
+      slot: 15
+    top-clans:
+      material: DIAMOND
+      name: "&d&lTop Clans"
+      lore:
+        - "&7View the top ranked clans"
+      slot: 29
+    clan-homes:
+      material: RED_BED
+      name: "&2&lClan Homes"
+      lore:
+        - "&7Teleport to clan homes"
+      slot: 31
+    clan-chat:
+      material: WRITABLE_BOOK
+      name: "&e&lClan Chat"
+      lore:
+        - "&7Toggle clan chat mode"
+        - "&7Status: {status}"
+      slot: 33
+    deposit:
+      material: HOPPER
+      name: "&a&lDeposit"
+      lore:
+        - "&7Click to deposit money"
+        - "&7Left-click: &e$1,000"
+        - "&7Right-click: &e$10,000"
+        - "&7Shift-click: &eCustom amount"
+      slot: 11
+    withdraw:
+      material: CHEST_MINECART
+      name: "&c&lWithdraw"
+      lore:
+        - "&7Click to withdraw money"
+        - "&7Left-click: &e$1,000"
+        - "&7Right-click: &e$10,000"
+        - "&7Shift-click: &eCustom amount"
+      slot: 15
+    back:
+      material: ARROW
+      name: "&c&lBack"
+      lore:
+        - "&7Return to previous menu"
+      slot: 22
+    confirm:
+      material: LIME_WOOL
+      name: "&a&lConfirm"
+      lore:
+        - "&7Click to confirm"
+      slot: 11
+    cancel:
+      material: RED_WOOL
+      name: "&c&lCancel"
+      lore:
+        - "&7Click to cancel"
+      slot: 15
+    set-home:
+      material: ENDER_PEARL
+      name: "&a&lSet Home"
+      lore:
+        - "&7Click to set a clan home"
+        - "&7at your current location"
+    delete-home:
+      material: BARRIER
+      name: "&c&lDelete Home"
+      lore:
+        - "&7Click to delete this home"
+    promote:
+      material: GOLDEN_SWORD
+      name: "&6&lPromote to Moderator"
+      lore:
+        - "&7Click to promote this member"
+    demote:
+      material: WOODEN_SWORD
+      name: "&e&lDemote to Member"
+      lore:
+        - "&7Click to demote this moderator"
+    kick-member:
+      material: IRON_DOOR
+      name: "&c&lKick Member"
+      lore:
+        - "&7Click to kick this member"
+    disband:
+      material: TNT
+      name: "&4&lDisband Clan"
+      lore:
+        - "&7&oThis action cannot be undone!"
+        - "&c&lClick to disband your clan"
+      slot: 49
+    transfer:
+      material: NAME_TAG
+      name: "&5&lTransfer Ownership"
+      lore:
+        - "&7Transfer clan ownership"
+        - "&7to another member"
+      slot: 45
+    info:
+      material: BOOK
+      name: "&f&lClan Info"
+      lore:
+        - "&7Clan: &f{clan_name}"
+        - "&7Level: &a{level}"
+        - "&7Members: &e{members}/{max}"
+        - "&7Balance: &6${balance}"
+        - "&7KDR: &c{kdr}"
+      slot: 4
 
-  # Broadcast when a player returns from AFK
-  # {player} = player's name
-  back: "&e{player} &7is no longer AFK."
+# --- Placeholder Settings ---
+placeholders:
+  # Medal symbols for top clans
+  medals:
+    1: "&6🏆"
+    2: "&7🥈"
+    3: "&c🥉"
+  # Default no-clan display
+  no-clan: "&7No Clan"
+  # Clan name color
+  clan-color: "&a"
+
+# --- Data Storage ---
+storage:
+  # Type: "yaml" (future: "sqlite", "mysql")
+  type: "yaml"

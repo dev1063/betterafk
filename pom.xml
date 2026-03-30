@@ -5,13 +5,13 @@
          http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>dev.betterafk</groupId>
-    <artifactId>BetterAFK</artifactId>
+    <groupId>dev.betterclans</groupId>
+    <artifactId>BetterClans</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>BetterAFK</name>
-    <description>Advanced AFK management plugin for Paper servers</description>
+    <name>BetterClans</name>
+    <description>Advanced clan management plugin for Paper servers</description>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
@@ -24,6 +24,14 @@
             <id>papermc</id>
             <url>https://repo.papermc.io/repository/maven-public/</url>
         </repository>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+        <repository>
+            <id>placeholderapi</id>
+            <url>https://repo.extendedclip.com/content/repositories/placeholderapi/</url>
+        </repository>
     </repositories>
 
     <dependencies>
@@ -31,6 +39,18 @@
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
             <version>1.21.4-R0.1-SNAPSHOT</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.github.MilkBowl</groupId>
+            <artifactId>VaultAPI</artifactId>
+            <version>1.7.1</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>me.clip</groupId>
+            <artifactId>placeholderapi</artifactId>
+            <version>2.11.6</version>
             <scope>provided</scope>
         </dependency>
     </dependencies>
@@ -47,11 +67,6 @@
                     <target>21</target>
                 </configuration>
             </plugin>
-            <!--
-                shade plugin is included but produces no relocations;
-                it is here so you can easily add shaded dependencies later
-                without restructuring the build.
-            -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>

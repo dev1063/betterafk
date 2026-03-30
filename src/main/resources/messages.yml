@@ -1,0 +1,156 @@
+# ========================================
+#        BetterClans Messages
+# ========================================
+# Supports color codes with & symbol
+# Placeholders: {player}, {clan}, {amount}, {level}, {target}, {home}, {max}, {min}
+
+prefix: "&8[&6BetterClans&8] "
+
+# --- General ---
+no-permission: "&cYou don't have permission to do that."
+player-only: "&cThis command can only be used by players."
+reload-success: "&aConfiguration reloaded successfully."
+unknown-command: "&cUnknown command. Use &e/clan help &cfor a list of commands."
+plugin-version: "&6BetterClans &ev{version}"
+
+# --- Clan Creation ---
+clan-created: "&aClan &e{clan} &acreated successfully!"
+clan-already-exists: "&cA clan with that name already exists."
+clan-name-too-short: "&cClan name must be at least &e{min} &ccharacters."
+clan-name-too-long: "&cClan name cannot exceed &e{max} &ccharacters."
+clan-name-invalid: "&cClan name contains invalid characters. Only letters, numbers, and underscores are allowed."
+clan-already-in: "&cYou are already in a clan. Leave your current clan first."
+clan-creation-cost: "&cYou need &e${amount} &cto create a clan."
+clan-not-enough-money: "&cYou don't have enough money. You need &e${amount}&c."
+
+# --- Clan Management ---
+clan-disbanded: "&cClan &e{clan} &chas been disbanded."
+clan-left: "&aYou have left clan &e{clan}&a."
+clan-kicked: "&cYou have been kicked from clan &e{clan}&c."
+clan-kick-success: "&a{player} has been kicked from the clan."
+clan-not-in: "&cYou are not in a clan."
+clan-not-found: "&cClan not found."
+clan-not-owner: "&cOnly the clan owner can do this."
+clan-not-moderator: "&cYou need to be a moderator or owner to do this."
+clan-full: "&cThis clan is full. Max members: &e{max}&c."
+clan-player-not-found: "&cPlayer &e{player} &cnot found."
+clan-player-not-in-clan: "&c{player} is not in your clan."
+clan-cannot-kick-owner: "&cYou cannot kick the clan owner."
+clan-cannot-kick-self: "&cYou cannot kick yourself."
+
+# --- Clan Invites ---
+clan-invite-sent: "&aInvite sent to &e{player}&a."
+clan-invite-received: "&aYou have been invited to join clan &e{clan}&a. Click to accept!"
+clan-invite-accepted: "&a{player} has joined the clan!"
+clan-invite-expired: "&cThe invite has expired."
+clan-invite-cooldown: "&cYou must wait &e{seconds}s &cbefore sending another invite."
+clan-no-invite: "&cYou don't have a pending invite."
+
+# --- Clan Roles ---
+clan-promoted: "&a{player} has been promoted to &eModerator&a."
+clan-demoted: "&e{player} has been demoted to &7Member&e."
+clan-ownership-transferred: "&aClan ownership transferred to &e{player}&a."
+clan-transfer-success: "&aClan &e{clan} &aownership transferred to &e{player}&a."
+
+# --- Clan Home ---
+clan-home-set: "&aClan home &e{home} &ahas been set."
+clan-home-deleted: "&cClan home &e{home} &chas been deleted."
+clan-home-teleport: "&aTeleporting to clan home &e{home}&a..."
+clan-home-teleporting: "&aTeleporting in &e{seconds} &aseconds... Don't move!"
+clan-home-cancelled: "&cTeleportation cancelled. You moved!"
+clan-home-limit: "&cYou have reached the max number of homes (&e{max}&c)."
+clan-home-not-found: "&cClan home &e{home} &cnot found."
+
+# --- Clan Bank ---
+clan-bank-deposit: "&aDeposited &e${amount} &ainto the clan bank."
+clan-bank-withdraw: "&aWithdrew &e${amount} &afrom the clan bank."
+clan-bank-not-enough: "&cThe clan bank doesn't have enough funds."
+clan-bank-balance: "&aClan bank balance: &e${amount}"
+clan-bank-min-deposit: "&cMinimum deposit is &e${amount}&c."
+clan-bank-max-deposit: "&cMaximum deposit is &e${amount}&c."
+clan-bank-min-withdraw: "&cMinimum withdraw is &e${amount}&c."
+clan-bank-max-withdraw: "&cMaximum withdraw is &e${amount}&c."
+
+# --- Clan Chat ---
+clan-chat-enabled: "&aClan chat &2enabled&a. Your messages will only be seen by clan members."
+clan-chat-disabled: "&aClan chat &cdisabled&a. You are now in global chat."
+
+# --- Clan Settings ---
+clan-description-updated: "&aClan description updated to: &f{description}"
+clan-tag-updated: "&aClan tag updated to: &f{tag}"
+clan-tag-too-long: "&cTag cannot exceed &e{max} &ccharacters."
+
+# --- Clan Stats ---
+clan-level-up: "&6&l★ &eClan &6{clan} &ehas reached level &6{level}&e!"
+clan-stats: "&7Kills: &a{kills} &7| Deaths: &c{deaths} &7| KDR: &e{kdr}"
+
+# --- Admin ---
+admin-clan-deleted: "&aAdmin: Clan &e{clan} &adeleted."
+admin-clan-not-found: "&cAdmin: Clan &e{clan} &cnot found."
+admin-member-added: "&aAdmin: &e{player} &aadded to clan &e{clan}&a."
+admin-member-removed: "&aAdmin: &e{player} &cremoved from clan &e{clan}&c."
+admin-inherit-success: "&aAdmin: Clan &e{clan} &aownership transferred to &e{player}&a."
+admin-player-not-found: "&cAdmin: Player &e{player} &cnot found."
+admin-player-not-in-clan: "&cAdmin: Player &e{player} &cis not in clan &e{clan}&c."
+admin-help:
+  - "&6&l======= BetterClans Admin =======&r"
+  - "&e/adminclan reload &7- Reload configuration"
+  - "&e/adminclan version &7- Show plugin version"
+  - "&e/adminclan delete <clan> &7- Delete a clan"
+  - "&e/adminclan inherit <clan> <player> &7- Transfer ownership"
+  - "&e/adminclan member add <clan> <player> &7- Add member"
+  - "&e/adminclan member remove <clan> <player> &7- Remove member"
+  - "&6&l================================&r"
+
+# --- Clan Info ---
+clan-info:
+  - "&6&l======= Clan Info =======&r"
+  - "&7Name: &f{name}"
+  - "&7Owner: &f{owner}"
+  - "&7Members: &e{members}"
+  - "&7Balance: &6${balance}"
+  - "&7Kills: &a{kills} &7| Deaths: &c{deaths}"
+  - "&7KDR: &e{kdr}"
+  - "&6&l========================&r"
+
+# --- Extra Messages ---
+clan-already-in-clan: "&cYou are already in a clan. Leave your current clan first."
+clan-not-in-clan: "&cYou are not in a clan."
+clan-create-failed: "&cFailed to create clan. Please try again."
+clan-owner-cannot-leave: "&cYou are the owner. Transfer ownership or disband the clan first."
+clan-member-left: "&e{player} &7has left the clan."
+clan-member-joined: "&a{player} &7has joined the clan!"
+clan-joined: "&aYou have joined clan &e{clan}&a!"
+clan-join-failed: "&cCould not join the clan. It may be full."
+clan-no-permission: "&cYou don't have permission to do this."
+clan-invite-usage: "&cUsage: /clan invite <player>"
+clan-invite-self: "&cYou can't invite yourself."
+clan-invite-already-in-clan: "&c{player} is already in a clan."
+clan-invite-already-pending: "&c{player} already has a pending invite."
+clan-no-pending-invite: "&cYou don't have a pending invite."
+clan-home-teleported: "&aTeleported to clan home &e{home}&a."
+clan-home-teleport-cancelled: "&cTeleportation cancelled. You moved!"
+clan-home-world-not-found: "&cWorld &e{world} &cnot found."
+clan-welcome-back: "&aWelcome back to clan &e{clan}&a!"
+player-not-found: "&cPlayer &e{player} &cnot found."
+admin-reloaded: "&aConfiguration and messages reloaded."
+admin-clan-deleted: "&aClan &e{clan} &ahas been deleted."
+admin-ownership-transferred: "&aClan &e{clan} &aownership transferred to &e{player}&a."
+admin-player-already-in-clan: "&c{player} is already in a clan."
+admin-member-add-failed: "&cCould not add {player} to {clan}."
+admin-cannot-remove-owner: "&cCannot remove the clan owner."
+
+# --- Help ---
+help:
+  - "&6&l======= BetterClans Help =======&r"
+  - "&e/clan create &7- Create a new clan"
+  - "&e/clan manage &7- Manage your clan"
+  - "&e/clan bank &7- Access clan bank"
+  - "&e/clan home [name] &7- Teleport to clan home"
+  - "&e/clan top &7- View top clans"
+  - "&e/clan chat &7- Toggle clan chat"
+  - "&e/clan leave &7- Leave your clan"
+  - "&e/clan info [clan] &7- View clan info"
+  - "&e/clan invite <player> &7- Invite a player"
+  - "&e/clan accept &7- Accept clan invite"
+  - "&6&l================================&r"
